@@ -3,111 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>正在加载...</title>
+  <title>正在前往淘宝助力...</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #f6f7f9;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    }
-    #frameContainer {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    .fallback-bar {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 20px;
-      z-index: 99;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
-      padding: 12px 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      background: #f6f7f9;
+      color: #222;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
     }
-    .fallback-text {
-      font-size: 13px;
-      color: #333;
-      line-height: 1.4;
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      text-align: center;
     }
-    .fallback-btn {
-      flex-shrink: 0;
+    .title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+    .desc { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       background: #ff5000;
       color: #fff;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
-      padding: 9px 14px;
       cursor: pointer;
+    }
+    .wx-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      z-index: 999;
+      padding: 24px;
+      text-align: right;
+    }
+    .wx-mask.show { display: block; }
+    .wx-box {
+      max-width: 280px;
+      margin-left: auto;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div id="frameContainer">
-    <iframe
-      id="firstFrame"
-      src="https://pages.hlwrm.cn/wow/z/app/ltao-fe/zdq-ssr/fission?ut_sk=1.ZCr2TzF%2B06EDAIK1V71LaLo5_21380790_1796359644763.Copy.mspd_hblbxinzhi&x-ssr=true&disableProgress=true&customKey=vieFission__MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&x-sec=wua&disableNav=YES&shareUserAvatar=%2F%2Fwwc.alicdn.com%2Favatar%2FgetAvatar.do%3FuserIdStr%3DMkQbXF8uMGvuXF8SMFNuXm9zvFvWOFgWPF8YP8kSv8xT%26width%3D160%26height%3D160%26type%3Dsns&status_bar_transparent=true&src=hblb&sourceType=other&suid=A1A6ECB8-0BB9-4869-8DFF-EF80397A306C&skeleton=true&spmb=zdqhbfenxiang&forceThemis=true&shareFrom=zdq&asac=2A241230082ZOWK433A270&x-preload=true&encryptShareUserId=MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&un=16b071c117b34f2b8287f9f147efe9278&share_crt_v=1&un_site=0&spm=a2159r.13376460.0.0&sp_tk=OTl4UzY4SEdtUUw%3D&cpp=1&shareurl=true&short_name=h.jqcIpNj&packageName=com.ertls.kuaibao&surge_ssr=true&afcflow=com.ertls.kuaibao&isNeedHome=0&bxsign=haikLSZjIG%2B8bEqNxdu7gZ516d6XFCqdwqH4Hh04shY%2BLZUAbibxwpYJY6o3W%2B%2BeTq5sZpx%2FmVMmjyraaYfx8O7swIErLrO5aoFYl%2FAGYKTsk8%3D&x_sg_scheme=tbopen&x_sg_package=com.ertls.kuaibao&_afc_link=1&utparamcnt=%7B%22_afc_link%22%3A%221%22%7D&app=ali_tb"
-      allow="clipboard-read; clipboard-write"
-    ></iframe>
+  <div id="wxMask" class="wx-mask">
+    <div style="font-size:28px;margin-bottom:8px;">↗</div>
+    <div class="wx-box">
+      <strong>请点击右上角“···”</strong><br />
+      选择 <strong>“在浏览器打开”</strong> 即可自动唤起淘宝完成助力。
+    </div>
   </div>
 
-  <div class="fallback-bar">
-    <div id="tipText" class="fallback-text">正在加载页面，随后自动跳转...</div>
-    <button id="manualBtn" class="fallback-btn" type="button">立即跳转</button>
+  <div class="card">
+    <div class="title">正在唤起淘宝秒杀助力...</div>
+    <div class="desc">如果未自动跳转，请点击下方按钮打开淘宝</div>
+    <button id="openBtn" class="btn" type="button">立即打开淘宝助力</button>
   </div>
 
   <script>
-    const SECOND_URL = "https://b.mashort.cn/ulk/taobao?smburl=tbopen%3A%2F%2Fm.taobao.com%2Ftbopen%2Findex.html%3Fh5Url%3Dhttps%253A%252F%252Fm.tb.cn%252Fh.jrrC81E%26action%3Dali.open.nav%26module%3Dh5%26bootImage%3D0%26source%3Dslk_dp";
+    const TARGET_FISSION = "https://pages.hlwrm.cn/wow/z/app/ltao-fe/zdq-ssr/fission?ut_sk=1.ZCr2TzF%2B06EDAIK1V71LaLo5_21380790_1796359644763.Copy.mspd_hblbxinzhi&x-ssr=true&disableProgress=true&customKey=vieFission__MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&x-sec=wua&disableNav=YES&shareUserAvatar=%2F%2Fwwc.alicdn.com%2Favatar%2FgetAvatar.do%3FuserIdStr%3DMkQbXF8uMGvuXF8SMFNuXm9zvFvWOFgWPF8YP8kSv8xT%26width%3D160%26height%3D160%26type%3Dsns&status_bar_transparent=true&src=hblb&sourceType=other&suid=A1A6ECB8-0BB9-4869-8DFF-EF80397A306C&skeleton=true&spmb=zdqhbfenxiang&forceThemis=true&shareFrom=zdq&asac=2A241230082ZOWK433A270&x-preload=true&encryptShareUserId=MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&un=16b071c117b34f2b8287f9f147efe9278&share_crt_v=1&un_site=0&spm=a2159r.13376460.0.0&sp_tk=OTl4UzY4SEdtUUw%3D&cpp=1&shareurl=true&short_name=h.jqcIpNj&packageName=com.ertls.kuaibao&surge_ssr=true&afcflow=com.ertls.kuaibao&isNeedHome=0&bxsign=haikLSZjIG%2B8bEqNxdu7gZ516d6XFCqdwqH4Hh04shY%2BLZUAbibxwpYJY6o3W%2B%2BeTq5sZpx%2FmVMmjyraaYfx8O7swIErLrO5aoFYl%2FAGYKTsk8%3D&x_sg_scheme=tbopen&x_sg_package=com.ertls.kuaibao&_afc_link=1&utparamcnt=%7B%22_afc_link%22%3A%221%22%7D&app=ali_tb";
 
-    const frame = document.getElementById("firstFrame");
-    const tipText = document.getElementById("tipText");
-    const manualBtn = document.getElementById("manualBtn");
+    // 自动双重编码拼入淘宝 Universal Link 唤起壳
+    const innerTbOpen = "tbopen://m.taobao.com/tbopen/index.html?h5Url=" + encodeURIComponent(TARGET_FISSION) + "&action=ali.open.nav&module=h5&bootImage=0&source=slk_dp";
+    const WAKE_URL = "https://b.mashort.cn/ulk/taobao?smburl=" + encodeURIComponent(innerTbOpen);
 
-    let redirected = false;
-    let loadTimer = null;
+    const isWeChat = /micromessenger/i.test(navigator.userAgent);
 
-    function goSecondUrl() {
-      if (redirected) return;
-      redirected = true;
-      clearTimeout(loadTimer);
-      tipText.textContent = "正在跳转至第二跳链接...";
-      window.location.replace(SECOND_URL);
+    function launch() {
+      if (isWeChat) {
+        document.getElementById("wxMask").classList.add("show");
+        return;
+      }
+      window.location.href = WAKE_URL;
     }
 
-    // iframe 加载完成后停留 2500ms（2.5 秒）再跳转
-    frame.addEventListener("load", function () {
-      tipText.textContent = "页面已加载，2.5 秒后自动跳转...";
-      loadTimer = setTimeout(goSecondUrl, 2500);
-    });
+    document.getElementById("openBtn").addEventListener("click", launch);
 
-    // 最长 5500ms 兜底跳转
-    const fallbackTimer = setTimeout(function () {
-      goSecondUrl();
-    }, 5500);
-
-    manualBtn.addEventListener("click", function () {
-      clearTimeout(fallbackTimer);
-      goSecondUrl();
-    });
+    if (isWeChat) {
+      document.getElementById("wxMask").classList.add("show");
+    } else {
+      setTimeout(launch, 200);
+    }
   </script>
 </body>
 </html>
