@@ -3,117 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>加载中...</title>
+  <title>正在跳转...</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      background: #f7f8fa;
+      background: #f6f7f9;
       color: #222;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 24px;
+      padding: 20px;
     }
-    .card {
+    .box {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       background: #fff;
-      border-radius: 16px;
-      padding: 28px 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
       text-align: center;
     }
-    .status {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .desc {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
+    .title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .sub { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 18px; }
     .btn {
       display: block;
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border: none;
       border-radius: 10px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       margin-bottom: 10px;
-      text-decoration: none;
     }
-    .btn-primary {
-      background: #ff5000;
-      color: #fff;
-    }
-    .btn-secondary {
-      background: #f2f3f5;
-      color: #333;
-    }
-    .tip {
-      font-size: 12px;
-      color: #999;
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-    .wechat-mask {
+    .btn-go { background: #ff5000; color: #fff; }
+    .btn-next { background: #eef1f5; color: #333; }
+    .tip { font-size: 12px; color: #999; line-height: 1.5; margin-top: 6px; }
+    .wx-tip {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       color: #fff;
-      z-index: 9999;
-      padding: 24px;
+      z-index: 999;
+      padding: 20px;
       text-align: right;
     }
-    .wechat-mask.show {
-      display: block;
-    }
-    .wechat-arrow {
-      font-size: 28px;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-    .wechat-box {
-      max-width: 300px;
+    .wx-tip.show { display: block; }
+    .wx-card {
+      max-width: 280px;
       margin-left: auto;
       text-align: left;
-      font-size: 15px;
-      line-height: 1.7;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div id="wechatMask" class="wechat-mask">
-    <div class="wechat-arrow">↗</div>
-    <div class="wechat-box">
-      <strong>请在浏览器中打开</strong><br />
-      微信内无法直接唤起淘宝，请点击右上角 <strong>“···”</strong>，选择 <strong>“在浏览器打开”</strong>。
+  <div id="wxTip" class="wx-tip">
+    <div style="font-size:26px;margin-bottom:8px;">↗</div>
+    <div class="wx-card">
+      <strong>请使用浏览器打开</strong><br />
+      微信内无法直接唤起淘宝，请点右上角 <strong>“···”</strong> 选择 <strong>“在浏览器打开”</strong>。
     </div>
   </div>
 
-  <div class="card">
-    <div id="statusText" class="status">正在准备唤起淘宝容器...</div>
-    <div id="descText" class="desc">
-      第一步将先唤起淘宝进行加载；当你返回当前页面后，将自动跳转至最终链接。
-    </div>
+  <div class="box">
+    <div id="titleText" class="title">准备唤起淘宝容器</div>
+    <div id="subText" class="sub">先唤起淘宝完成加载；返回本页后将自动前往最终链接。</div>
 
-    <button id="btnStep1" class="btn btn-primary" type="button">1. 立即唤起淘宝容器</button>
-    <button id="btnStep2" class="btn btn-secondary" type="button">2. 返回后未自动跳转？点此前往最终链接</button>
+    <button id="btnFirst" class="btn btn-go" type="button">唤起淘宝容器</button>
+    <button id="btnFinal" class="btn btn-next" type="button">已返回但未跳转？点此前往最终页</button>
 
-    <div class="tip">若在微信内无法直接唤起，请点击右上角选择“在浏览器打开”。</div>
+    <div class="tip">若未自动唤起，请点击上方橙色按钮。</div>
   </div>
 
   <script>
-    const FIRST_WAKE_URL = "https://b.mashort.cn/ulk/taobao?smburl=tbopen%3A%2F%2Fm.taobao.com%2Ftbopen%2Findex.html%3Fh5Url%3Dhttps%253A%252F%252Fm.tb.cn%252Fh.jrrC81E%26action%3Dali.open.nav%26module%3Dh5%26bootImage%3D0%26source%3Dslk_dp";
+    // 第一步：唤起淘宝容器
+    const FIRST_URL = "https://b.mashort.cn/ulk/taobao?smburl=tbopen%3A%2F%2Fm.taobao.com%2Ftbopen%2Findex.html%3Fh5Url%3Dhttps%253A%252F%252Fm.tb.cn%252Fh.jrrC81E%26action%3Dali.open.nav%26module%3Dh5%26bootImage%3D0%26source%3Dslk_dp";
 
-    const FINAL_TARGET_URL = "
+    // 第二步：用户返回后跳转的最终链接
+    const FINAL_URL = "https://pages.hlwrm.cn/wow/z/app/ltao-fe/zdq-ssr/fission?ut_sk=1.ZCr2TzF%2B06EDAIK1V71LaLo5_21380790_1796359644763.Copy.mspd_hblbxinzhi&x-ssr=true&disableProgress=true&customKey=vieFission__MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&x-sec=wua&disableNav=YES&shareUserAvatar=%2F%2Fwwc.alicdn.com%2Favatar%2FgetAvatar.do%3FuserIdStr%3DMkQbXF8uMGvuXF8SMFNuXm9zvFvWOFgWPF8YP8kSv8xT%26width%3D160%26height%3D160%26type%3Dsns&status_bar_transparent=true&src=hblb&sourceType=other&suid=A1A6ECB8-0BB9-4869-8DFF-EF80397A306C&skeleton=true&spmb=zdqhbfenxiang&forceThemis=true&shareFrom=zdq&asac=2A241230082ZOWK433A270&x-preload=true&encryptShareUserId=MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&un=16b071c117b34f2b8287f9f147efe9278&share_crt_v=1&un_site=0&spm=a2159r.13376460.0.0&sp_tk=OTl4UzY4SEdtUUw%3D&cpp=1&shareurl=true&short_name=h.jqcIpNj&packageName=com.ertls.kuaibao&surge_ssr=true&afcflow=com.ertls.kuaibao&isNeedHome=0&bxsign=haikLSZjIG%2B8bEqNxdu7gZ516d6XFCqdwqH4Hh04shY%2BLZUAbibxwpYJY6o3W%2B%2BeTq5sZpx%2FmVMmjyraaYfx8O7swIErLrO5aoFYl%2FAGYKTsk8%3D&x_sg_scheme=tbopen&x_sg_package=com.ertls.kuaibao&_afc_link=1&utparamcnt=%7B%22_afc_link%22%3A%221%22%7D&app=ali_tb";
+
+    const titleEl = document.getElementById("titleText");
+    const subEl = document.getElementById("subText");
+    const btnFirst = document.getElementById("btnFirst");
+    const btnFinal = document.getElementById("btnFinal");
+    const wxTip = document.getElementById("wxTip");
+
+    const isWeChat = /micromessenger/i.test(navigator.userAgent);
+    let leftPage = false;
+    let jumpedFinal = false;
+    let lastJumpAt = 0;
+
+    function goFirst() {
+      if (isWeChat) {
+        wxTip.classList.add("show");
+        return;
+      }
+      titleEl.textContent = "已发起唤起，等待返回...";
+      subEl.textContent = "请在淘宝加载后返回此页面，将自动跳转最终链接。";
+      window.location.href = FIRST_URL;
+    }
+
+    function goFinal() {
+      const now = Date.now();
+      if (jumpedFinal || now - lastJumpAt < 800) return;
+      jumpedFinal = true;
+      lastJumpAt = now;
+      titleEl.textContent = "检测到已返回，正在跳转...";
+      subEl.textContent = "正在前往最终页面，请稍候。";
+      window.location.replace(FINAL_URL);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        leftPage = true;
+      } else if (leftPage) {
+        goFinal();
+      }
+    });
+
+    window.addEventListener("pagehide", function () {
+      leftPage = true;
+    });
+
+    window.addEventListener("pageshow", function (e) {
+      if (leftPage || e.persisted) {
+        goFinal();
+      }
+    });
+
+    window.addEventListener("focus", function () {
+      if (leftPage) {
+        goFinal();
+      }
+    });
+
+    btnFirst.addEventListener("click", goFirst);
+    btnFinal.addEventListener("click", goFinal);
+
+    if (isWeChat) {
+      wxTip.classList.add("show");
+    } else {
+      setTimeout(goFirst, 250);
+    }
+  </script>
+</body>
+</html>
