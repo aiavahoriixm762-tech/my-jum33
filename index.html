@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>正在前往淘宝助力...</title>
+  <title>正在进入助力...</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
       background: #f6f7f9;
       color: #222;
       display: flex;
@@ -25,82 +25,51 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
       text-align: center;
     }
-    .title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
-    .desc { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+    .title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .desc { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 18px; }
     .btn {
       display: block;
       width: 100%;
       padding: 13px;
       border: none;
       border-radius: 10px;
-      background: #ff5000;
-      color: #fff;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      margin-bottom: 10px;
     }
-    .wx-mask {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      color: #fff;
-      z-index: 999;
-      padding: 24px;
-      text-align: right;
-    }
-    .wx-mask.show { display: block; }
-    .wx-box {
-      max-width: 280px;
-      margin-left: auto;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+    .btn-1 { background: #ff5000; color: #fff; }
+    .btn-2 { background: #f2f3f5; color: #333; }
   </style>
 </head>
 <body>
-  <div id="wxMask" class="wx-mask">
-    <div style="font-size:28px;margin-bottom:8px;">↗</div>
-    <div class="wx-box">
-      <strong>请点击右上角“···”</strong><br />
-      选择 <strong>“在浏览器打开”</strong> 即可自动唤起淘宝完成助力。
-    </div>
-  </div>
-
   <div class="card">
-    <div class="title">正在唤起淘宝秒杀助力...</div>
-    <div class="desc">如果未自动跳转，请点击下方按钮打开淘宝</div>
-    <button id="openBtn" class="btn" type="button">立即打开淘宝助力</button>
+    <div id="status" class="title">正在加载邀请界面...</div>
+    <div id="sub" class="desc">先展示邀请页，2.5 秒后自动进入淘宝秒杀</div>
+    <button id="btn1" class="btn btn-1" type="button">1. 打开邀请界面</button>
+    <button id="btn2" class="btn btn-2" type="button">2. 进入淘宝秒杀助力</button>
   </div>
 
   <script>
-    const TARGET_FISSION = "https://pages.hlwrm.cn/wow/z/app/ltao-fe/zdq-ssr/fission?ut_sk=1.ZCr2TzF%2B06EDAIK1V71LaLo5_21380790_1796359644763.Copy.mspd_hblbxinzhi&x-ssr=true&disableProgress=true&customKey=vieFission__MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&x-sec=wua&disableNav=YES&shareUserAvatar=%2F%2Fwwc.alicdn.com%2Favatar%2FgetAvatar.do%3FuserIdStr%3DMkQbXF8uMGvuXF8SMFNuXm9zvFvWOFgWPF8YP8kSv8xT%26width%3D160%26height%3D160%26type%3Dsns&status_bar_transparent=true&src=hblb&sourceType=other&suid=A1A6ECB8-0BB9-4869-8DFF-EF80397A306C&skeleton=true&spmb=zdqhbfenxiang&forceThemis=true&shareFrom=zdq&asac=2A241230082ZOWK433A270&x-preload=true&encryptShareUserId=MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&un=16b071c117b34f2b8287f9f147efe9278&share_crt_v=1&un_site=0&spm=a2159r.13376460.0.0&sp_tk=OTl4UzY4SEdtUUw%3D&cpp=1&shareurl=true&short_name=h.jqcIpNj&packageName=com.ertls.kuaibao&surge_ssr=true&afcflow=com.ertls.kuaibao&isNeedHome=0&bxsign=haikLSZjIG%2B8bEqNxdu7gZ516d6XFCqdwqH4Hh04shY%2BLZUAbibxwpYJY6o3W%2B%2BeTq5sZpx%2FmVMmjyraaYfx8O7swIErLrO5aoFYl%2FAGYKTsk8%3D&x_sg_scheme=tbopen&x_sg_package=com.ertls.kuaibao&_afc_link=1&utparamcnt=%7B%22_afc_link%22%3A%221%22%7D&app=ali_tb";
+    const LINK_1 = "https://pages.hlwrm.cn/wow/z/app/ltao-fe/zdq-ssr/fission?ut_sk=1.ZCr2TzF%2B06EDAIK1V71LaLo5_21380790_1796359644763.Copy.mspd_hblbxinzhi&x-ssr=true&disableProgress=true&customKey=vieFission__MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&x-sec=wua&disableNav=YES&shareUserAvatar=%2F%2Fwwc.alicdn.com%2Favatar%2FgetAvatar.do%3FuserIdStr%3DMkQbXF8uMGvuXF8SMFNuXm9zvFvWOFgWPF8YP8kSv8xT%26width%3D160%26height%3D160%26type%3Dsns&status_bar_transparent=true&src=hblb&sourceType=other&suid=A1A6ECB8-0BB9-4869-8DFF-EF80397A306C&skeleton=true&spmb=zdqhbfenxiang&forceThemis=true&shareFrom=zdq&asac=2A241230082ZOWK433A270&x-preload=true&encryptShareUserId=MjIwMDczNTQ3OTEyMHZmdGhzbA%3D%3D&un=16b071c117b34f2b8287f9f147efe9278&share_crt_v=1&un_site=0&spm=a2159r.13376460.0.0&sp_tk=OTl4UzY4SEdtUUw%3D&cpp=1&shareurl=true&short_name=h.jqcIpNj&packageName=com.ertls.kuaibao&surge_ssr=true&afcflow=com.ertls.kuaibao&isNeedHome=0&bxsign=haikLSZjIG%2B8bEqNxdu7gZ516d6XFCqdwqH4Hh04shY%2BLZUAbibxwpYJY6o3W%2B%2BeTq5sZpx%2FmVMmjyraaYfx8O7swIErLrO5aoFYl%2FAGYKTsk8%3D&x_sg_scheme=tbopen&x_sg_package=com.ertls.kuaibao&_afc_link=1&utparamcnt=%7B%22_afc_link%22%3A%221%22%7D&app=ali_tb";
+    const LINK_2 = "https://b.mashort.cn/ulk/taobao?smburl=tbopen%3A%2F%2Fm.taobao.com%2Ftbopen%2Findex.html%3Fh5Url%3Dhttps%253A%252F%252Fm.tb.cn%252Fh.jrrC81E%26action%3Dali.open.nav%26module%3Dh5%26bootImage%3D0%26source%3Dslk_dp";
 
-    // 自动双重编码拼入淘宝 Universal Link 唤起壳
-    const innerTbOpen = "tbopen://m.taobao.com/tbopen/index.html?h5Url=" + encodeURIComponent(TARGET_FISSION) + "&action=ali.open.nav&module=h5&bootImage=0&source=slk_dp";
-    const WAKE_URL = "https://b.mashort.cn/ulk/taobao?smburl=" + encodeURIComponent(innerTbOpen);
-
-    const isWeChat = /micromessenger/i.test(navigator.userAgent);
-
-    function launch() {
-      if (isWeChat) {
-        document.getElementById("wxMask").classList.add("show");
-        return;
-      }
-      window.location.href = WAKE_URL;
+    function runFlow() {
+      // 新窗口打开第一条邀请界面，避免 iframe 拦截
+      window.open(LINK_1, "_blank");
+      document.getElementById("status").textContent = "已打开邀请界面，2.5 秒后进淘宝秒杀...";
+      setTimeout(function () {
+        document.getElementById("status").textContent = "正在进入淘宝秒杀...";
+        window.location.href = LINK_2;
+      }, 2500);
     }
 
-    document.getElementById("openBtn").addEventListener("click", launch);
+    document.getElementById("btn1").addEventListener("click", runFlow);
+    document.getElementById("btn2").addEventListener("click", function () {
+      window.location.href = LINK_2;
+    });
 
-    if (isWeChat) {
-      document.getElementById("wxMask").classList.add("show");
-    } else {
-      setTimeout(launch, 200);
-    }
+    setTimeout(runFlow, 200);
   </script>
 </body>
 </html>
