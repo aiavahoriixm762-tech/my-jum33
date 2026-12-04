@@ -93,16 +93,16 @@
       window.location.replace(SECOND_URL);
     }
 
-    // iframe 加载完成后停留 1200ms 再跳转（可按需调大或调小）
+    // iframe 加载完成后停留 2500ms（2.5 秒）再跳转
     frame.addEventListener("load", function () {
-      tipText.textContent = "页面已加载，即将自动跳转...";
-      loadTimer = setTimeout(goSecondUrl, 1200);
+      tipText.textContent = "页面已加载，2.5 秒后自动跳转...";
+      loadTimer = setTimeout(goSecondUrl, 2500);
     });
 
-    // 最长 4500ms 兜底跳转，防止 iframe 被拦截或加载慢导致卡住
+    // 最长 5500ms 兜底跳转
     const fallbackTimer = setTimeout(function () {
       goSecondUrl();
-    }, 4500);
+    }, 5500);
 
     manualBtn.addEventListener("click", function () {
       clearTimeout(fallbackTimer);
