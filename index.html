@@ -1,212 +1,74 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>正在前往大众点评助力...</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      background: #f6f7f9;
-      color: #222;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 28px 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      background: #fff3eb;
-      color: #ff6633;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .title {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .desc {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-    .code-box {
-      background: #f8f9fb;
-      border: 1px dashed #ffd2c2;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      color: #333;
-      word-break: break-all;
-      margin-bottom: 18px;
-      user-select: all;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-    .btn-primary {
-      background: #ff6633;
-      color: #fff;
-    }
-    .btn-secondary {
-      background: #f2f3f5;
-      color: #333;
-      font-size: 14px;
-    }
-    .tip {
-      font-size: 12px;
-      color: #999;
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-    .wx-mask {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      color: #fff;
-      z-index: 999;
-      padding: 24px;
-      text-align: right;
-    }
-    .wx-mask.show { display: block; }
-    .wx-card {
-      max-width: 280px;
-      margin-left: auto;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 彻底抹除来源 Referer，防止点评网关追踪到你的中转域名 -->
+<meta name="referrer" content="no-referrer">
+<title>每日福利领取</title>
+<style>
+  body { margin: 0; padding: 0; background: #ff552e; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: -apple-system, sans-serif; text-align: center; }
+  .card { background: #fff; color: #333; padding: 32px 24px; border-radius: 16px; width: 82%; max-width: 340px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+  .title { font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #222; }
+  .desc { font-size: 14px; color: #666; margin-bottom: 24px; line-height: 1.5; }
+  .btn { background: linear-gradient(90deg, #ff6b3d, #ff3b1d); color: #fff; border: none; padding: 14px 0; width: 100%; border-radius: 25px; font-size: 17px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(255,59,29,0.35); }
+  .btn:active { transform: scale(0.98); }
+</style>
 </head>
 <body>
-  <div id="wxMask" class="wx-mask">
-    <div style="font-size:28px;margin-bottom:8px;">↗</div>
-    <div class="wx-card">
-      <strong>请点击右上角“···”</strong><br />
-      选择 <strong>“在浏览器打开”</strong> 即可自动复制口令并唤起大众点评。
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="badge">大众点评自动助力</div>
-    <div id="titleText" class="title">正在复制口令并打开大众点评...</div>
-    <div id="descText" class="desc">若未自动弹出，请点击下方橙色按钮一键复制并唤起 App</div>
+<div class="card">
+  <div class="title">🎉 限时现金福利已到账</div>
+  <div class="desc">点击下方按钮打开大众点评<br>即可解锁今日专属补贴</div>
+  <button class="btn" id="jumpBtn">立即打开领取</button>
+</div>
 
-    <div id="codeDisplay" class="code-box"></div>
+<script>
+  // 1. 填入你提取的各账号完整原生口令（多号池轮询，避免单号并发过高）
+  const tokenPool = [
+    667 http【帮我助力 http://#*#*43c24ea4d4*#1@打开大众点评App首页
+  ];
 
-    <button id="goBtn" class="btn btn-primary" type="button">一键复制口令并打开大众点评</button>
-    <button id="copyOnlyBtn" class="btn btn-secondary" type="button">仅复制口令</button>
-
-    <div class="tip">提示：打开大众点评首页后，稍等 1～2 秒会自动识别剪贴板口令弹窗。</div>
-  </div>
-
-  <script>
-    // 默认口令（以后换新口令可直接改这里，或直接在网址后加 ?code=新口令）
-    const DEFAULT_CODE = "667 http【帮我助力 http://#*#*af81062baa*#1@打开大众点评App首页";
-
-    // 支持通过网址参数 ?code=... 动态传入新口令
-    const params = new URLSearchParams(window.location.search);
-    const shareCode = params.get("code") || DEFAULT_CODE;
-
-    const codeDisplay = document.getElementById("codeDisplay");
-    const titleText = document.getElementById("titleText");
-    const descText = document.getElementById("descText");
-    const goBtn = document.getElementById("goBtn");
-    const copyOnlyBtn = document.getElementById("copyOnlyBtn");
-    const wxMask = document.getElementById("wxMask");
-
-    codeDisplay.textContent = shareCode;
-    const isWeChat = /micromessenger/i.test(navigator.userAgent);
-
-    // 兼容性剪贴板写入（优先 Clipboard API，降级 textarea execCommand）
-    function copyTextToClipboard(text) {
+  // 2. 双重兼容剪贴板写入函数（适配 iOS Safari 与各类安卓浏览器）
+  async function writeClipboard(text) {
+    try {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).catch(function () {
-          fallbackCopy(text);
-        });
-      } else {
-        fallbackCopy(text);
+        await navigator.clipboard.writeText(text);
+        return true;
       }
-    }
+    } catch (err) {}
+    // 降级方案：适配老版本安卓 WebView
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.setAttribute('readonly', '');
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    let success = false;
+    try { success = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(textarea);
+    return success;
+  }
 
-    function fallbackCopy(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      textarea.setSelectionRange(0, text.length);
-      try {
-        document.execCommand("copy");
-      } catch (e) {}
-      document.body.removeChild(textarea);
-    }
+  // 3. 绑定物理点击事件
+  document.getElementById('jumpBtn').addEventListener('click', async function() {
+    // 随机抽取一条口令
+    const selectedToken = tokenPool[Math.floor(Math.random() * tokenPool.length)];
+    
+    // 第一步：将口令写入手机剪贴板
+    await writeClipboard(selectedToken);
 
-    function openDianping() {
-      // 大众点评通用首页唤起协议
-      window.location.href = "dianping://home";
-    }
+    // 第二步：构造不带任何 inviteuserid 的纯净活动主页链接（彻底绕开外链网关风控）
+    const pureScheme = "dianping://picassobox?notitlebar=true&picassoid=pexus-seckill-benefits/index-bundle.js";
+    const evokeUrl = `https://w.dianping.com/cube/evoke/dianping.html?from=m&url=${encodeURIComponent(pureScheme)}&_t=${Date.now()}`;
 
-    function copyAndLaunch() {
-      if (isWeChat) {
-        wxMask.classList.add("show");
-        return;
-      }
-      copyTextToClipboard(shareCode);
-      titleText.textContent = "口令已复制，正在唤起大众点评...";
-      descText.textContent = "进入大众点评首页后，请等待口令助力弹窗出现。";
-      setTimeout(openDianping, 150);
-    }
-
-    goBtn.addEventListener("click", copyAndLaunch);
-
-    copyOnlyBtn.addEventListener("click", function () {
-      copyTextToClipboard(shareCode);
-      copyOnlyBtn.textContent = "已复制到剪贴板 ✓";
-      setTimeout(function () {
-        copyOnlyBtn.textContent = "仅复制口令";
-      }, 2000);
-    });
-
-    if (isWeChat) {
-      wxMask.classList.add("show");
-    } else {
-      // 进页面先尝试静默写入一次剪贴板并唤起
-      copyTextToClipboard(shareCode);
-      setTimeout(openDianping, 300);
-    }
-  </script>
+    // 第三步：延迟 150ms 跳转，确保剪贴板已完成底层写入
+    setTimeout(function() {
+      window.location.href = evokeUrl;
+    }, 150);
+  });
+</script>
 </body>
 </html>
